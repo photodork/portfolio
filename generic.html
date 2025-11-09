@@ -1,0 +1,114 @@
+<!DOCTYPE HTML>
+<!--
+	Hyperspace by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Generic - Hyperspace by HTML5 UP</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<header id="header">
+				<a href="index.html" class="title">Hyperspace</a>
+				<nav>
+					<ul>
+						<li><a href="index.html">Home</a></li>
+						<li><a href="generic.html" class="active">Generic</a></li>
+						<li><a href="elements.html">Elements</a></li>
+					</ul>
+				</nav>
+			</header>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<section id="main" class="wrapper">
+						<div class="inner">
+							<h1 class="major">Predict Time To Crack Password Using Linear Regression</h1>
+							<a href="https://password-api-0faz.onrender.com/docs#/default/predict_predict_post" target="_blank" rel="noopener noreferrer" style="padding: 0.75rem 1.5rem; background-color: #586994; color: white; text-align: center; text-decoration: none; border-radius: 8px; font-weight: 600; transition: background-color 0.3s ease;">
+                				Live API Endpoint
+            				</a>
+            				<a href="https://github.com/photodork/password-api" target="_blank" rel="noopener noreferrer" style="padding: 0.75rem 1.5rem; background-color: #f1f1f1; color: #333; text-align: center; text-decoration: none; border-radius: 8px; font-weight: 600; border: 1px solid #ddd; transition: background-color 0.3s ease;">
+            				    View Code on GitHub
+            				</a>
+							<span class="image fit"><img src="images/Gemini_Generated_Image_5tnzgb5tnzgb5tnz.png" alt="" /></span>
+							
+							<h2>Project Overview</h2>
+							<p>This project is a machine learning-powered API that estimates the time it would take to crack a given password. The primary goal was to move beyond simple password validation rules (e.g., "must contain a number") and build an intelligent system that quantifies password strength in a more meaningful way—time. The final result is a REST API, built with FastAPI and deployed on Render, that accepts a password and returns a predicted crack time in seconds.</p>
+							
+							<h2>Key Features</h2>
+							<ul>
+								<li><p><b>Feature Engineering from Raw Text:</b> A custom function uses regular expressions (regex) to parse raw password strings and extract key predictive features: length, count of digits, special symbols, uppercase characters, and lowercase characters.</p></li>
+								<li><p><b>Iterative Model Improvement:</b> An initial simple Linear Regression model yielded a very low R² score. I used Matplotlib to create a scatter plot of password length vs. crack time, which visually diagnosed the problem: a non-linear, exponential relationship that the model couldn't capture.</p></li>
+								<li><p><b>Data Transformation & Train-Test Split:</b> To correct for the non-linearity, a logarithmic transformation (np.log1p) was applied to the target variable, and features were standardized with StandardScaler. The data was also split into training and testing sets to prevent overfitting.</p></li>
+								<li><p><b>Retraining and Validation:</b> The Linear Regression model was retrained on the fully transformed and split data, achieving an excellent R² score of 0.94 on the test set, confirming the new approach was highly effective.</p></li>
+								<li><p><b>Deployment</b> The successfully trained model and the feature scaler were serialized into two distinct files (time_to_crack.pkl and scaler.pkl) using joblib. These are loaded by the FastAPI application, allowing the production API to make live, accurate predictions.The API is hosted on the Render PaaS platform, making it publicly accessible for integration.</p></li>
+							</ul>
+							
+							<h2>Tech Stack & Tools</h2>
+							<ul>
+								<li><p><b>Machine Learning:</b> Scikit-learn</p></li>
+								<li><p><b>Data Manipulation:</b> Python, Pandas, NumPy</p></li>
+								<li><p><b>API Development:</b> FastAPI</p></li>
+								<li><p><b>Data Visualization:</b> Matplotlib</p></li>
+								<li><p><b>Deployment:</b> Render, Joblib</p></li>
+								<li><p><b>Version Control:</b> GitHub</p></li>
+							</ul>
+							
+							<h2>Challenges & Learning</h2>
+							<p>One of the initial hurdles was finding a suitable dataset. Many available password datasets were either too small, lacked variety, or did not include the crucial target variable: the time required to crack them. After a considerable search, I located a comprehensive dataset on Kaggle that was perfect for this regression task.</p>
+							<p>The next significant challenge was the poor performance of the initial regression model. The predictions were wildly inaccurate and the R² score was close to zero. This forced a deeper investigation into the data itself.</p>
+							<p>By creating a scatter plot of password length versus crack time, it became immediately clear that the relationship was not linear but exponential. A simple one-unit increase in password length led to a massive, multiplicative increase in crack time.</p>
+							<p>Solution & Takeaway: This project was a practical lesson in the importance of exploratory data analysis (EDA). Applying a logarithmic transformation to the crack time effectively "linearized" the relationship, allowing the model to make much more accurate predictions (as shown by the dramatically improved R² score on the test set). It taught me that understanding the underlying distribution of your data is often more important than choosing a complex model.</p>
+							
+							<h2>Project Gallery</h2>
+							<ol>
+								<li><p><b>Initial Data Relationship:</b> A scatter plot showing the raw, non-linear relationship between password length and crack time, which was the key challenge to overcome.</p>
+								<img src="images/Screenshot 2025-09-28 173334.png" alt=""></li>
+								<li><p><b>Transformed Data Relationship:</b> The scatter plot of password length vs. crack time after applying a logarithmic transformation. This visual clearly shows the now-linear relationship that allowed the regression model to be effective. While a Q-Q plot could also have been used to confirm the normality of the transformed data, the scatter plot was chosen for its straightforward visual simplicity.</p>
+								<img src="images/Screenshot 2025-09-28 174202.png" alt=""></li>
+								<li><p><b>Final Deployed API in Action:</b> A screenshot showing a successful POST request to the live API endpoint using an API client, demonstrating the final working product.</p>
+								<img src="images/Screenshot 2025-09-28 175043.png" alt=""> 
+								<img src="images/Screenshot 2025-09-28 175137.png" alt=""></li>
+							</ol>
+
+							<h2>Future Enhancements</h2>
+							<p>While the current model provides a solid baseline for predicting password crack times, it's important to recognize the model is not perfect and there are several opportunities for significant improvement. This section outlines potential enhancements for the password strength and crack-time prediction project:</p>
+							<ul>
+								<li><p><b>Model & Performance Improvements</b><br>The current Linear Regression model serves as a great baseline. However, its performance could be significantly improved by exploring more complex models that can capture non-linear relationships in the data. Instead of a single train-test split, use k-fold cross-validation during the training phase. This will provide a more robust and reliable estimate of the model's performance on unseen data.</p></li>
+								<li><p><b>Advanced Feature Engineering</b><br>The current feature set is a solid start. More sophisticated features could provide the model with deeper insights into password structures.</p></li>
+								<li><p><b>User Interface (UI)</b><br>Creating a simple front-end would make your project more accessible and visually appealing for demonstrations. Password strength Analyzer can also be integrated.</p></li>
+							</ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer" class="wrapper alt">
+				<div class="inner">
+					<ul class="menu">
+						<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
